@@ -1,4 +1,9 @@
 <!-- 列表里的文章卡片 -->
+<script lang="ts">
+// 模块级缓存：在组件实例之间共享，从详情页返回列表时直接展示图片，避免闪白
+const loadedImageCache = new Set<string>();
+</script>
+
 <script setup lang="ts">
 import { useData, withBase, useRoute, useRouter } from "vitepress";
 const { frontmatter } = useData();
@@ -20,9 +25,6 @@ const route = useRoute();
 const router = useRouter();
 let timeoutHandle = null;
 const imgRef = ref<HTMLImageElement | null>(null);
-
-// 记录本次会话中已成功加载过的图片，返回列表时直接展示，避免闪烁
-const loadedImageCache = new Set<string>();
 
 const imageLoaded = ref(false);
 const imageError = ref(false);
