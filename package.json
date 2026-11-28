@@ -2,14 +2,15 @@
   "name": "blog-vitepress",
   "version": "1.0.0",
   "description": "",
-  "private": "true",
+  "private": true,
   "main": "index.js",
   "type": "module",
   "scripts": {
     "dev": "node scripts/generate-word-count.js && vitepress dev docs",
     "build": "node scripts/generate-word-count.js && vitepress build docs",
     "preview": "vitepress preview docs",
-    "generate-word-count": "node scripts/generate-word-count.js"
+    "generate-word-count": "node scripts/generate-word-count.js",
+    "test": "node --test scripts/lib/postMeta.test.js"
   },
   "author": "",
   "license": "ISC",

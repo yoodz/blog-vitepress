@@ -1,156 +1,107 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+/**
+ * 生成字数统计文件 docs/public/word-count.json
+ *
+ * 开发与构建前自动运行（见 package.json 的 dev / build 脚本）。
+ * 解析逻辑复用 scripts/lib/postMeta.js，与 config.ts 的 buildEnd 保持一致。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  parseFrontmatter,
+  isHidden,
+  hasTitle,
+  buildWordCountMap,
+} from './lib/postMeta.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// 计算中文字数的函数（汉字+标点）
-function countChineseWords(text) {
-  const cleanText = text
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/`[^`]+`/g, '')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '')
-    .replace(/[#*_~`>-]/g, '')
-    .replace(/\s+/g, '');
-
-  const chineseChars = cleanText.match(/[\u4e00-\u9fa5\u3000-\u303f\uff00-\uffef]/g);
-  return chineseChars ? chineseChars.length : 0;
-}
-
-// 计算英文单词数的函数
-function countEnglishWords(text) {
-  const cleanText = text
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/`[^`]+`/g, '')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '')
-    .replace(/[#*_~`>-]/g, '');
-
-  const englishWords = cleanText.match(/[a-zA-Z]+/g);
-  return englishWords ? englishWords.length : 0;
-}
-
-// 计算总字数（中文+英文）
-function countWords(text) {
-  const chinese = countChineseWords(text);
-  const english = countEnglishWords(text);
-  return { chinese, english, total: chinese + english };
-}
-
-// 读取所有 markdown 文件并计算字数
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.join(__dirname, '../docs');
-const publicDir = path.join(__dirname, '../docs/public');
-const wordCountMap = {};
-let processedCount = 0;
-let skippedCount = 0;
+const outputFile = path.join(docsDir, 'public/word-count.json');
 
-// 递归读取目录
-function readDirRecursive(dir, baseDir = dir) {
-  const files = fs.readdirSync(dir);
+/** 不参与扫描的目录 */
+const IGNORED_DIRS = new Set(['node_modules', '.vitepress', 'public']);
 
-  for (const file of files) {
-    const filePath = path.join(dir, file);
+/**
+ * 递归收集 markdown 文件，返回 { 绝对路径, 相对 docs 的 url }
+ * @param {string} dir
+ * @param {string} baseDir
+ * @returns {Array<{ filePath: string, url: string }>}
+ */
+function collectMarkdownFiles(dir, baseDir = dir) {
+  /** @type {Array<{ filePath: string, url: string }>} */
+  const files = [];
+  if (!fs.existsSync(dir)) return files;
 
-    // 跳过隐藏文件和目录
-    if (file.startsWith('.')) continue;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    // 跳过隐藏文件 / 目录（含 .claude、.vitepress 等）
+    if (entry.name.startsWith('.')) continue;
 
-    // 跳过 node_modules 和 .vitepress 目录
-    if (file === 'node_modules' || file === '.vitepress') continue;
+    const fullPath = path.join(dir, entry.name);
 
+    if (entry.isDirectory()) {
+      if (IGNORED_DIRS.has(entry.name)) continue;
+      files.push(...collectMarkdownFiles(fullPath, baseDir));
+      continue;
+    }
+
+    if (!entry.name.endsWith('.md')) continue;
+
+    const relativePath = path.relative(baseDir, fullPath).split(path.sep).join('/');
+    // index.md → /，其他 → /xxx
+    const url = '/' + relativePath.replace(/\.md$/, '').replace(/(^|\/)index$/, '');
+    files.push({ filePath: fullPath, url });
+  }
+
+  return files;
+}
+
+function main() {
+  console.log('开始扫描 markdown 文件...');
+
+  const candidates = collectMarkdownFiles(docsDir);
+  /** @type {Array<{ url: string, content: string }>} */
+  const pages = [];
+  const skipped = { hidden: [], noTitle: [], failed: [] };
+
+  for (const { filePath, url } of candidates) {
     try {
-      const stat = fs.statSync(filePath);
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const { data } = parseFrontmatter(content);
 
-      if (stat.isDirectory()) {
-        readDirRecursive(filePath, baseDir);
-      } else if (file.endsWith('.md')) {
-        const content = fs.readFileSync(filePath, 'utf-8');
-
-        // 检查是否应该隐藏
-        const lines = content.split('\n');
-        let hasTitle = false;
-        let shouldHide = false;
-        let inFrontmatter = false;
-
-        for (const line of lines) {
-          if (line.trim() === '---') {
-            if (!inFrontmatter) {
-              inFrontmatter = true;
-            } else {
-              // frontmatter 结束
-              break;
-            }
-            continue;
-          }
-
-          if (inFrontmatter) {
-            if (line.startsWith('title:')) {
-              hasTitle = true;
-            } else if (line.trim() === 'hide: true' || line.trim() === 'hide:  true') {
-              shouldHide = true;
-            }
-          } else {
-            // frontmatter 结束后
-            break;
-          }
-        }
-
-        if (!hasTitle) {
-          console.log(`跳过无标题文件: ${filePath}`);
-          skippedCount++;
-          continue;
-        }
-
-        if (shouldHide) {
-          console.log(`跳过隐藏文件: ${filePath}`);
-          skippedCount++;
-          continue;
-        }
-
-        const wordCount = countWords(content);
-
-        // 计算相对路径作为 URL
-        const relativePath = path.relative(baseDir, filePath);
-        const urlPath = '/' + relativePath.replace(/\.md$/, '').replace(/\\/g, '/').replace(/\/index$/, '') || '/';
-
-        wordCountMap[urlPath] = {
-          words: wordCount.total,
-          readingTime: Math.ceil(wordCount.total / 400)
-        };
-
-        // 同时保存带 .html 的版本
-        if (urlPath !== '/' && !urlPath.endsWith('.html')) {
-          wordCountMap[urlPath + '.html'] = wordCountMap[urlPath];
-          wordCountMap[urlPath + '/'] = wordCountMap[urlPath];
-        }
-
-        processedCount++;
-        console.log(`${urlPath}: ${wordCount.total} 字`);
+      // 隐藏页不参与统计（隐藏语义由 isHidden 统一判断，兼容各种布尔写法）
+      if (isHidden(data)) {
+        skipped.hidden.push(filePath);
+        continue;
       }
+
+      // 无标题页不进入文章列表（如 archive.md / shuoshuo.md 这类纯组件页）
+      if (!hasTitle(data)) {
+        skipped.noTitle.push(filePath);
+        continue;
+      }
+
+      pages.push({ url, content });
     } catch (error) {
-      console.warn(`处理文件失败: ${filePath}`, error.message);
+      skipped.failed.push(filePath);
+      console.warn(`读取失败: ${filePath} - ${error.message}`);
     }
   }
+
+  const wordCountMap = buildWordCountMap(pages);
+
+  for (const [url, { words, readingTime }] of Object.entries(wordCountMap)) {
+    console.log(`${url}: ${words} 字，约 ${readingTime} 分钟`);
+  }
+
+  fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+  fs.writeFileSync(outputFile, JSON.stringify(wordCountMap, null, 2), 'utf-8');
+
+  console.log('\n====================');
+  console.log(`字数统计已生成: ${path.relative(process.cwd(), outputFile)}`);
+  console.log(
+    `统计 ${pages.length} 篇 · 隐藏 ${skipped.hidden.length} 个 · 无标题 ${skipped.noTitle.length} 个 · 失败 ${skipped.failed.length} 个`
+  );
+  console.log('====================');
 }
 
-// 确保 public 目录存在
-if (!fs.existsSync(publicDir)) {
-  fs.mkdirSync(publicDir, { recursive: true });
-}
-
-console.log('开始扫描 markdown 文件...');
-readDirRecursive(docsDir);
-
-// 写入字数统计文件
-fs.writeFileSync(
-  path.join(publicDir, 'word-count.json'),
-  JSON.stringify(wordCountMap, null, 2),
-  'utf-8'
-);
-
-console.log('\n====================');
-console.log(`字数统计文件已生成: docs/public/word-count.json`);
-console.log(`共处理 ${processedCount} 个页面`);
-console.log(`跳过 ${skippedCount} 个文件`);
-console.log('====================');
+main();
