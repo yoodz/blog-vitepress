@@ -21,12 +21,16 @@ const router = useRouter();
 let timeoutHandle = null;
 const imgRef = ref<HTMLImageElement | null>(null);
 
+// 记录本次会话中已成功加载过的图片，返回列表时直接展示，避免闪烁
+const loadedImageCache = new Set<string>();
+
 const imageLoaded = ref(false);
 const imageError = ref(false);
 
 const onImageLoad = () => {
   imageError.value = false;
   imageLoaded.value = true;
+  loadedImageCache.add(previewImageUrl.value);
 };
 
 const onImageError = () => {
@@ -42,6 +46,11 @@ const previewImageUrl = computed(() => {
   }
   return getPreviewImage(props.cover);
 });
+
+// 图片之前已经加载过（例如从详情页返回），跳过骨架屏和淡入
+if (loadedImageCache.has(previewImageUrl.value)) {
+  imageLoaded.value = true;
+}
 const retryLoadImage = () => {
   // 清除旧的超时句柄
   clearTimeout(timeoutHandle);
@@ -66,8 +75,8 @@ const hasNavQuery = computed(() => {
 onMounted(() => {
   // 当组件被挂载后
   nextTick(() => {
-    if (imgRef.value?.complete) {
-      imageLoaded.value = true;
+    if (imgRef.value?.complete && imgRef.value.naturalWidth > 0) {
+      onImageLoad();
     }
     retryLoadImage();
   });
@@ -149,7 +158,7 @@ onMounted(() => {
     <div class="w-full px-2 mt-1.5 md:px-6 md:mt-4">
         <a
           :href="articleUrl"
-          class="h-auto text-sm antialiased font-medium text-gray-800 break-normal md:h-12 md:text-base hover:text-rose-400 dark:text-slate-300 line-clamp-2 font-fira"
+          class="h-auto text-sm antialiased font-medium text-gray-900 break-normal md:h-12 md:text-base hover:text-rose-400 dark:text-slate-200 line-clamp-2 font-fira"
         >
           {{ title }}
         </a>

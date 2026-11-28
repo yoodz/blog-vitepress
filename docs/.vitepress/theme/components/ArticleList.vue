@@ -1,8 +1,8 @@
 <!-- 首页文章列表 -->
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, nextTick, watchEffect } from "vue";
+import { computed, ref, watch, onMounted, onUnmounted, nextTick, watchEffect } from "vue";
 import { useData, withBase, useRoute, useRouter } from "vitepress";
-import { useBrowserLocation } from "@vueuse/core";
+import { useBrowserLocation, useMediaQuery } from "@vueuse/core";
 import { data } from "../posts.data.js";
 import { useCurrentCategoryKey, useCurrentPageKey } from "../configProvider";
 import ArticleCard from "./ArticleCard.vue";
@@ -49,13 +49,45 @@ const pageTotal = computed(() =>
 
 // 获得当前页面的页码
 const pageKey = useCurrentPageKey();
+
+// 移动端使用滚动加载，记录已加载的页数
+const isMobile = useMediaQuery("(max-width: 767px)");
+const loadedPages = ref(1);
+
 const articleList = computed(() => {
+  if (isMobile.value) {
+    return filteredPosts.value.slice(0, loadedPages.value * pageSize);
+  }
   const start = (pageKey.value - 1) * pageSize;
   const end = start + pageSize;
   return filteredPosts.value.slice(start, end);
 });
 const hasNextPage = computed(() => pageKey.value < pageTotal.value);
 const hasPrevPage = computed(() => pageKey.value > 1);
+
+// 移动端是否还有更多文章可以加载
+const hasMore = computed(
+  () => articleList.value.length < filteredPosts.value.length
+);
+
+const loadMore = () => {
+  if (!isMobile.value || !hasMore.value) return;
+  loadedPages.value += 1;
+};
+
+// 滚动到接近底部时自动加载下一页
+const handleInfiniteScroll = () => {
+  if (!isMobile.value || !hasMore.value) return;
+  const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+  if (scrollHeight - scrollTop - clientHeight < 400) {
+    loadMore();
+  }
+};
+
+// 切换分类时重置加载进度
+watch(currentCategory, () => {
+  loadedPages.value = 1;
+});
 
 const scrollToTop = () => {
   if (typeof window !== "undefined") {
@@ -96,6 +128,7 @@ const initFromUrl = () => {
   const urlParams = new URLSearchParams(window.location.search);
   const page = urlParams.get('page');
   pageKey.value = page ? parseInt(page) : 1;
+  loadedPages.value = pageKey.value;
 };
 
 const prevPage = () => {
@@ -126,6 +159,8 @@ watch(
 
 onMounted(() => {
   initFromUrl();
+  window.addEventListener("scroll", handleInfiniteScroll, { passive: true });
+  handleInfiniteScroll();
   
   // 获取访问数据
   nextTick().then(async () => {
@@ -139,6 +174,10 @@ onMounted(() => {
       // 
     }
   });
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleInfiniteScroll);
 });
 
 watch(
@@ -165,7 +204,13 @@ watch(
         </li>
       </ul>
     </div>
-    <div class="flex justify-center mt-6 space-x-6 dark:text-gray-100">
+    <div
+      v-if="isMobile"
+      class="py-5 text-center text-xs text-gray-400 dark:text-neutral-500"
+    >
+      {{ hasMore ? "下拉加载更多" : "没有更多了" }}
+    </div>
+    <div class="hidden md:flex justify-center mt-6 space-x-6 dark:text-gray-100">
       <ClientOnly>
         <button @click="prevPage()" type="button" :class="hasPrevPage
           ? 'bg-white dark:bg-zinc-800 text-neutral-500 hover:bg-neutral-100 dark:hover:bg-zinc-800'

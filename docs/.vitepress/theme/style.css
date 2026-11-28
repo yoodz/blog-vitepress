@@ -112,6 +112,14 @@ body {
   backdrop-filter: blur(10px);
 }
 
+/* 移动端顶部导航栏固定，滚动时保持可见 */
+@media (max-width: 767px) {
+  .VPNav {
+    position: sticky !important;
+    top: 0 !important;
+  }
+}
+
 /* 覆盖掉code区域的z-index，和image 放大时候有冲突 */
 .vp-doc [class*='language-'] pre {
   z-index: 0;
