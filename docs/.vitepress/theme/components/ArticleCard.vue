@@ -81,7 +81,7 @@ onMounted(() => {
   >
       <a
         :href="articleUrl"
-        class="relative w-full overflow-hidden h-60 md:h-40 ld:h-40 bg-zinc-100 rounded-t dark:bg-neutral-900"
+        class="relative w-full overflow-hidden aspect-[3/4] md:aspect-auto md:h-40 ld:h-40 bg-zinc-100 rounded-t dark:bg-neutral-900"
       >
         <img
           ref="imgRef"
@@ -146,27 +146,27 @@ onMounted(() => {
           </div>
         </div>
       </a>
-    <div class="w-full px-6 mt-4">
+    <div class="w-full px-2 mt-1.5 md:px-6 md:mt-4">
         <a
           :href="articleUrl"
-          class="h-auto text-base antialiased font-medium text-gray-800 break-normal md:h-12 sd:text-lg md:text-base hover:text-rose-400 dark:text-slate-300 line-clamp-2 font-fira"
+          class="h-auto text-sm antialiased font-medium text-gray-800 break-normal md:h-12 md:text-base hover:text-rose-400 dark:text-slate-300 line-clamp-2 font-fira"
         >
           {{ title }}
         </a>
     </div>
   </div>
   <div
-    class="flex-none h-12 px-6 py-3 cursor-pointer mt-auto overflow-hidden bg-white rounded-t-none rounded-b shadow-lg dark:bg-zinc-800"
+    class="flex-none h-9 px-2 py-1.5 cursor-pointer mt-auto overflow-hidden bg-white rounded-t-none rounded-b shadow-lg dark:bg-zinc-800 md:h-12 md:px-6 md:py-3"
     @click="router.go(articleUrl)"
   >
     <div class="flex items-center justify-between">
       <p
-        class="text-sm text-gray-400 dark:text-slate-400 sd:text-sm md:text-sm"
+        class="text-xs text-gray-400 dark:text-slate-400 md:text-sm"
       >
         {{ formatShowDate(date.formatShowDate) }}
       </p>
       <p
-        class="text-sm text-gray-400 dark:text-slate-400 sd:text-sm md:text-sm flex items-center justify-items-end"
+        class="text-xs text-gray-400 dark:text-slate-400 md:text-sm flex items-center justify-items-end"
       >
         <svg
           class="inline-block w-3 h-3 mr-1"

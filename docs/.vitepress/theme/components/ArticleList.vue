@@ -158,7 +158,7 @@ watch(
   <div class="classes px-4 mx-auto -mt-4 md:px-0 max-w-7xl">
     <div class="w-full text-xl leading-normal text-gray-800 rounded-t md:text-2xl">
       <ul class="flex flex-wrap justify-start pt-6 -mx-3 md:pt-12 sd:mx-1 md:mx-0">
-        <li class="flex flex-col flex-shrink w-full px-4 py-3 w-1/1 sd:w-1/3 md:w-1/4 sd:px-3 h-100 md:h-100 ld:h-40"
+        <li class="flex flex-col flex-shrink w-1/2 px-0.5 py-1 sm:w-1/3 sm:px-1.5 sm:py-2 md:w-1/4 md:px-4 md:py-3 h-100 md:h-100 ld:h-40"
           v-for="{ url, title, date, cover, categories, hit } of articleList" :key="url">
           <ArticleCard :url="url" :title="title" :date="date" :cover="cover" :categories="categories" :hit="hit"
             :count="visitObj[url] || 0" />
