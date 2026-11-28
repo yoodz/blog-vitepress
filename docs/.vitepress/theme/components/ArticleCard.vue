@@ -109,7 +109,6 @@ onMounted(() => {
             'duration-300',
             'ease-in',
             'rounded-t',
-            'hover:scale-105',
             {
               'opacity-0': !imageLoaded || (imageLoaded && imageError),
               'opacity-100': imageLoaded && !imageError,

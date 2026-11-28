@@ -164,7 +164,7 @@ if (router) {
         <button
           @click="scrollToTop"
           v-show="showBackToTop"
-          class="fixed bottom-8 right-8 p-3 rounded-full bg-white text-black-400 shadow-lg hover:bg-indigo-600 transition-all duration-300 hover:scale-110"
+          class="fixed bottom-8 right-8 p-3 rounded-full bg-white text-black-400 shadow-lg hover:bg-white-600 transition-all duration-300 hover:scale-110"
           aria-label="返回顶部"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
