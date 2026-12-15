@@ -1,6 +1,38 @@
 import { IAWord } from "../interface/base";
 import dayjs from 'dayjs';
 
+// 封面缩略图配置：由 scripts/generate-cover-thumbs.py 预生成到 docs/public/thumbs/
+const COVER_DOMAIN = "https://upyun.afunny.top/";
+const DEFAULT_COVER = `${COVER_DOMAIN}202501102304223.png`;
+const THUMB_WIDTHS = [288, 576, 800] as const;
+
+export interface CoverAssets {
+  src: string;
+  srcset: string;
+  sizes: string;
+}
+
+/**
+ * 根据封面原始 URL 生成响应式图片属性。
+ * 仅有本站 upyun 域名的封面具备本地缩略图，其余外链封面回退到原图。
+ */
+export function getCoverAssets(cover?: string): CoverAssets {
+  const url = cover || DEFAULT_COVER;
+  if (!url.startsWith(COVER_DOMAIN)) {
+    return { src: url, srcset: "", sizes: "" };
+  }
+  const rel = url.slice(COVER_DOMAIN.length);
+  const stem = rel.replace(/\.[^.]+$/, "");
+  // 本站 base 为默认的 "/"，直接输出绝对路径；Node 与浏览器环境均可用
+  const thumb = (w: number) => `/thumbs/${stem}_${w}.webp`;
+  return {
+    src: thumb(576),
+    srcset: THUMB_WIDTHS.map((w) => `${thumb(w)} ${w}w`).join(", "),
+    // 移动端卡片约半屏宽，桌面卡片固定 288px
+    sizes: "(max-width: 767px) 50vw, 288px",
+  };
+}
+
 export function formatDate(d: any, fmt = "yyyy-MM-dd hh:mm:ss") {
   if (!(d instanceof Date)) {
     d = new Date(d);

@@ -28,16 +28,18 @@ export default defineConfig({
       },
     ],
     ['link',{rel:'icon',href:'/icon.jpg'}],
-    // 预加载字体（不阻塞渲染）
+    // 霞鹜文楷已改为本地自托管子集（见 theme/style.css 的 @font-face），
+    // 原外部字体 CDN 域名已失效，移除该外部依赖。
     [
       "link",
       {
         rel: "preload",
-        href: "https://chinese-fonts-cdn.deno.dev/packages/lxgwwenkai/dist/LXGWWenKai-Regular/result.css",
-        as: "style",
+        href: "/fonts/lxgwwenkai-regular-subset.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossorigin: "anonymous",
       },
     ],
-    // 异步加载字体（media=print 不阻塞，onload 后改为 all）
     [
       "link",
       {
@@ -130,15 +132,6 @@ export default defineConfig({
         name: "twitter:image",
         content: "https://upyun.afunny.top/202411062304650.jpg"
       }
-    ],
-    [
-      "link",
-      {
-        rel: "stylesheet",
-        href: "https://chinese-fonts-cdn.deno.dev/packages/lxgwwenkai/dist/LXGWWenKai-Regular/result.css",
-        media: "print",
-        onload: "this.media='all'",
-      },
     ],
     // [
     //   "script",

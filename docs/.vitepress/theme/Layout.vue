@@ -10,13 +10,6 @@ import CategoryNav from "./components/CategoryNav.vue";
 import SvgIcon from "./components/SvgIcon.vue";
 const { Layout } = DefaultTheme;
 
-declare global {
-  interface Window {
-    __swUpdateCheckStarted?: boolean;
-    __swRefreshRegistered?: boolean;
-  }
-}
-
 let router: any = null;
 try {
   router = useRouter();
@@ -47,87 +40,31 @@ const handleScroll = () => {
   }
 };
 
-// 注册 Service Worker
-const registerServiceWorker = () => {
-  if (!('serviceWorker' in navigator)) {
-    return;
-  }
+// 已移除 Service Worker：注销老用户浏览器中残留的旧 SW 并清理其缓存，
+// 避免旧缓存继续返回旧版封面图/字体，导致新版本无法生效。
+const cleanupLegacyServiceWorker = () => {
+  if (!('serviceWorker' in navigator)) return;
 
-  if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-    return;
-  }
+  navigator.serviceWorker.getRegistrations()
+    .then((registrations) => {
+      registrations.forEach((registration) => registration.unregister());
+    })
+    .catch(() => {});
 
-  nextTick(() => {
-    if (document.readyState === 'complete') {
-      doRegister();
-    } else {
-      window.addEventListener('load', doRegister);
-    }
-  });
-
-  async function doRegister() {
-    const swPath = '/sw.js';
-
-    try {
-      const response = await fetch(swPath, { method: 'HEAD' });
-      if (!response.ok) {
-        return;
-      }
-    } catch (error) {
-      return;
-    }
-
-    navigator.serviceWorker
-      .register(swPath, {
-        scope: '/',
-        updateViaCache: 'none'
-      })
-      .then((registration) => {
-        registration.addEventListener('updatefound', () => {
-          const newWorker = registration.installing;
-          if (newWorker) {
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                // @ts-ignore
-                if (import.meta.env.PROD) {
-                  window.location.reload();
-                }
-              }
-            });
-          }
-        });
-
-        if (!window.__swUpdateCheckStarted) {
-          window.__swUpdateCheckStarted = true;
-          setInterval(() => {
-            registration.update();
-          }, 60 * 60 * 1000);
-        }
+  if (typeof caches !== 'undefined') {
+    caches.keys()
+      .then((keys) => {
+        keys.filter((key) => key.startsWith('blog-cache-'))
+          .forEach((key) => caches.delete(key));
       })
       .catch(() => {});
-
-    if (!window.__swRefreshRegistered) {
-      window.__swRefreshRegistered = true;
-      let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
-          refreshing = true;
-          // @ts-ignore
-          if (import.meta.env.PROD) {
-            window.location.reload();
-          }
-        }
-      });
-    }
-
-    navigator.serviceWorker.addEventListener('error', () => {});
   }
 };
 
 onMounted(() => {
   initImagesZoom();
-  registerServiceWorker();
-  
+  cleanupLegacyServiceWorker();
+
   // 监听滚动事件，控制返回顶部按钮显示
   window.addEventListener('scroll', handleScroll);
   handleScroll(); // 初始检查

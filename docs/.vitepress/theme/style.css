@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 霞鹜文楷本地子集：由博客全部字符生成，404KB，替代已失效的外部 CDN */
+@font-face {
+  font-family: 'LXGW WenKai';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lxgwwenkai-regular-subset.woff2') format('woff2');
+}
 
 body {
   font-family: 'JetBrains Mono', 'LXGW WenKai', "-apple-system", "Wenquanyi Micro Hei", "Wenquanyi Micro Hei Mono", "Microsoft YaHei", "PT Sans", "Liberation Mono", monospace, dejavu sans mono, Fira Code, Microsoft Yahei, Consolas, Courier New, monospace, Menlo, Monaco;

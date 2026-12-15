@@ -8,7 +8,7 @@ const loadedImageCache = new Set<string>();
 import { useData, withBase, useRoute, useRouter } from "vitepress";
 const { frontmatter } = useData();
 import { watch, nextTick, ref, onMounted, computed } from "vue";
-import { getPreviewImage, getFormatNumber, formatShowDate } from "../utils";
+import { getCoverAssets, getFormatNumber, formatShowDate } from "../utils";
 
 const props = defineProps<{
   url: string;
@@ -18,6 +18,8 @@ const props = defineProps<{
   categories: string[];
   hit: number;
   count: number;
+  // 首屏第一张封面：立即加载并提升优先级，其余懒加载
+  priority?: boolean;
 }>();
 
 const hotArticleViews = 5000;
@@ -42,21 +44,18 @@ const onImageError = () => {
 const articleUrl = computed(() => {
   return withBase(props.url);
 });
-const previewImageUrl = computed(() => {
-  if (!props.cover) {
-    return "https://upyun.afunny.top/202501102304223.png";
-  }
-  return getPreviewImage(props.cover);
-});
+const coverAssets = computed(() => getCoverAssets(props.cover));
+const previewImageUrl = computed(() => coverAssets.value.src);
 
 // 图片之前已经加载过（例如从详情页返回），跳过骨架屏和淡入
 if (loadedImageCache.has(previewImageUrl.value)) {
   imageLoaded.value = true;
 }
 const retryLoadImage = () => {
-  // 清除旧的超时句柄
+  // 仅首图（立即加载）需要超时兜底；懒加载图在进入视口前不会触发 load，
+  // 固定超时会把它误判为失败，因此完全依赖 load/error 事件即可。
+  if (!props.priority) return;
   clearTimeout(timeoutHandle);
-  // 设置超时逻辑
   timeoutHandle = setTimeout(() => {
     if (!imageLoaded.value) {
       onImageError();
@@ -96,7 +95,14 @@ onMounted(() => {
       >
         <img
           ref="imgRef"
-          :src="previewImageUrl"
+          :src="coverAssets.src"
+          :srcset="coverAssets.srcset"
+          :sizes="coverAssets.sizes"
+          width="576"
+          height="324"
+          :loading="priority ? 'eager' : 'lazy'"
+          :fetchpriority="priority ? 'high' : undefined"
+          decoding="async"
           @load="onImageLoad"
           @error="onImageError"
           :class="[
