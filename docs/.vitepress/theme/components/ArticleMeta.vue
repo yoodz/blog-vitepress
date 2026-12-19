@@ -106,7 +106,8 @@ watch(
   <div class="w-auto">
     <div class="h-64 overflow-hidden bg-center bg-cover rounded-md" :style="`
         background-image: url(${bannerImageUrl})`">
-      <div class="flex items-center h-full bg-gray-900 bg-opacity-30">
+      <!-- Tailwind v4 移除了 bg-opacity-*，改用 /透明度 语法；否则 bg-gray-900 会完全不透明盖住封面图 -->
+      <div class="flex items-center h-full bg-gray-900/30">
         <div class="max-w-xl px-5 md:px-10">
           <h2 class="text-3xl font-bold text-white break-normal line-clamp-4 sd: line-clamp-3 md: line-clamp-2">
             {{ title }}
