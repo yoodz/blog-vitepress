@@ -1,5 +1,6 @@
 ---
 title: PVE的备份恢复测试
+description: PVE 系统备份恢复测试记录，基于联想 G510 笔记本的 Home Server 虚拟化平台，验证服务故障时的数据备份与恢复流程。
 date: "2025-05-21"
 cover: https://upyun.afunny.top/2025/03/15/67d58a218d71f.jpeg
 categories: jdi

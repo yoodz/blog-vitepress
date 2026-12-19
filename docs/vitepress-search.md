@@ -1,5 +1,6 @@
 ---
 title: vitepress 添加搜索使用Intl.Segmenter优化中文分词
+description: VitePress 添加本地搜索并用 Intl.Segmenter 优化中文分词的实践，记录从 Algolia 迁移到 local 搜索的原因、自定义分词函数与配置方法。
 date: "2024-08-30"
 cover: https://upyun.afunny.top/202501102227299.jpeg
 ---
@@ -38,7 +39,7 @@ export default defineConfig({
 })
 ```
 配置完之后就会出现下面的搜索框了。然后代码里高亮的两行就是对中文分词的优化了。也可以点击上面的搜索体验一下。
-![](https://upyun.afunny.top/202501102335074.png)
+![vitepress 配置搜索](https://upyun.afunny.top/202501102335074.png)
 
 修改以上的配置页面基本就可以正常搜索了。接下来分析下对中文分词的优化。
 
@@ -64,4 +65,4 @@ function customTokenizer(text) {
 ```
 console.table(Array.from(new Intl.Segmenter('cn', { granularity: 'word' }).segment('工信处女干事每月经过下属科室都要亲口交代 24 口交换机等技术性器件的安装工作')))
 ```
-![](https://upyun.afunny.top/202501102335719.png)
+![测试Intl.Segmenter分词效果](https://upyun.afunny.top/202501102335719.png)

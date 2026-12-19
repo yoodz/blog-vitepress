@@ -1,5 +1,6 @@
 ---
 title: 2025年终总结
+description: 2025 年终总结：感受 AI 冲击、对抗健康焦虑、陪伴孩子成长，回顾 AI 融入工作后对开发流程的改变与思考。
 date: "2026-02-12"
 categories: lifestyle
 tags:

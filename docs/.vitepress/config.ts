@@ -1,11 +1,34 @@
 import { customTokenizer } from './theme/utils/index'
 import path from 'path'
-import { writeFileSync, readFileSync } from 'fs'
+import { writeFileSync, readFileSync, readdirSync } from 'fs'
+import { fileURLToPath } from 'url'
 import { Feed } from 'feed'
-import { defineConfig, createContentLoader, type SiteConfig } from 'vitepress'
+import { defineConfig, createContentLoader, type SiteConfig, type HeadConfig } from 'vitepress'
 import { countWords, normalizeUrl } from '../../scripts/lib/postMeta.js'
 
 const hostname: string = 'https://www.afunny.top'
+const defaultOgImage = 'https://upyun.afunny.top/202411062304650.jpg'
+
+// 构建期同步扫描文章日期，供 sitemap 的 lastmod 使用。
+// 直接读 frontmatter，避免引入额外的异步 content loader 依赖。
+const docsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const lastmodMap: Record<string, string> = {}
+const hiddenPages = new Set<string>()
+for (const file of readdirSync(docsDir)) {
+  if (!file.endsWith('.md')) continue
+  const raw = readFileSync(path.join(docsDir, file), 'utf-8')
+  const name = `/${file.replace(/\.md$/, '')}`
+  const match = raw.match(/^---[\s\S]*?^date:\s*["']?(\d{4}-\d{2}-\d{2})/m)
+  if (match) lastmodMap[name] = match[1]
+  // 隐藏页与无标题的组件页不进入 sitemap，避免浪费抓取预算。
+  if (/^hide:\s*true/m.test(raw) || !/^title:\s*\S/m.test(raw)) hiddenPages.add(name)
+}
+
+// VitePress 的 page 形如 'micro-frontends.md'，cleanUrls 开启后需去掉 .md。
+function pagePathname(page: string): string {
+  const clean = page.replace(/\.md$/, '')
+  return clean === 'index' ? '/' : `/${clean}`
+}
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "Afunny | 程序员大勇",
@@ -75,64 +98,8 @@ export default defineConfig({
         href: "/icon.jpg"
       }
     ],
-    // Open Graph / Facebook
-    [
-      "meta",
-      {
-        property: "og:type",
-        content: "website"
-      }
-    ],
-    [
-      "meta",
-      {
-        property: "og:locale",
-        content: "zh_CN"
-      }
-    ],
-    [
-      "meta",
-      {
-        property: "og:site_name",
-        content: "程序员大勇"
-      }
-    ],
-    [
-      "meta",
-      {
-        property: "og:image",
-        content: "https://upyun.afunny.top/202411062304650.jpg"
-      }
-    ],
-    [
-      "meta",
-      {
-        property: "og:image:width",
-        content: "1200"
-      }
-    ],
-    [
-      "meta",
-      {
-        property: "og:image:height",
-        content: "630"
-      }
-    ],
-    // Twitter Card
-    [
-      "meta",
-      {
-        name: "twitter:card",
-        content: "summary_large_image"
-      }
-    ],
-    [
-      "meta",
-      {
-        name: "twitter:image",
-        content: "https://upyun.afunny.top/202411062304650.jpg"
-      }
-    ],
+    // OG / Twitter 标签改由 transformHead 按页面动态生成，
+    // 静态版本会让所有页面共用同一个 title/description/image。
     // [
     //   "script",
     //   {
@@ -280,7 +247,19 @@ export default defineConfig({
   cleanUrls: true,
   lang: "zh-CN",
   sitemap: {
-    hostname: 'https://www.afunny.top'
+    hostname: 'https://www.afunny.top',
+    transformItems: (items) =>
+      items
+        // 隐藏页与组件页不进入 sitemap，节省抓取预算。
+        .filter((item) => {
+          const slug = item.url.replace(`${hostname}/`, '').replace(/\/$/, '')
+          return !hiddenPages.has(`/${slug}`)
+        })
+        .map((item) => {
+          const slug = item.url.replace(`${hostname}/`, '').replace(/\/$/, '')
+          const lastmod = lastmodMap[`/${slug}`]
+          return lastmod ? { ...item, lastmod } : item
+        }),
   },
   markdown: {
     lineNumbers: true,
@@ -298,6 +277,108 @@ export default defineConfig({
         allow: ['..']
       }
     }
+  },
+  // 按页面动态生成 canonical / OG / 结构化数据。
+  // context.title/description 已由 VitePress 用 frontmatter 覆盖，可直接复用。
+  transformHead: (ctx) => {
+    const { frontmatter } = ctx.pageData
+    const pathname = pagePathname(ctx.page)
+    const canonical = `${hostname}${pathname}`
+    const isArticle = Boolean(frontmatter.title) && Boolean(frontmatter.date) && !frontmatter.hide
+    // ctx.title 已由 VitePress 拼好完整标题（含站点名），直接使用避免重复。
+    const pageTitle = ctx.title
+    const cover = typeof frontmatter.cover === 'string' && frontmatter.cover
+      ? frontmatter.cover
+      : defaultOgImage
+
+    const head: HeadConfig[] = [
+      ['link', { rel: 'canonical', href: canonical }],
+      ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
+      ['meta', { property: 'og:locale', content: 'zh_CN' }],
+      ['meta', { property: 'og:site_name', content: '程序员大勇' }],
+      ['meta', { property: 'og:title', content: pageTitle }],
+      ['meta', { property: 'og:description', content: ctx.description }],
+      ['meta', { property: 'og:url', content: canonical }],
+      ['meta', { property: 'og:image', content: cover }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:title', content: pageTitle }],
+      ['meta', { name: 'twitter:description', content: ctx.description }],
+      ['meta', { name: 'twitter:image', content: cover }],
+    ]
+
+    if (isArticle) {
+      const published = new Date(frontmatter.date).toISOString()
+      head.push(['meta', { property: 'article:published_time', content: published }])
+      head.push([
+        'script',
+        { type: 'application/ld+json' },
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: frontmatter.title,
+          description: ctx.description,
+          image: [cover],
+          datePublished: published,
+          dateModified: published,
+          author: {
+            '@type': 'Person',
+            name: '程序员大勇',
+            url: `${hostname}/about-blog`,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: '程序员大勇',
+            logo: { '@type': 'ImageObject', url: `${hostname}/icon.jpg` },
+          },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+          inLanguage: 'zh-CN',
+          keywords: Array.isArray(frontmatter.tags)
+            ? frontmatter.tags.join(', ')
+            : (typeof frontmatter.tags === 'string' ? frontmatter.tags : ''),
+        }),
+      ])
+    } else {
+      head.push([
+        'script',
+        { type: 'application/ld+json' },
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Afunny | 程序员大勇',
+          url: hostname,
+          description: ctx.description,
+          inLanguage: 'zh-CN',
+          publisher: {
+            '@type': 'Person',
+            name: '程序员大勇',
+            url: `${hostname}/about-blog`,
+          },
+        }),
+      ])
+    }
+
+    // 面包屑：所有非首页页面都加上，帮助搜索引擎理解站点层级。
+    if (pathname !== '/') {
+      head.push([
+        'script',
+        { type: 'application/ld+json' },
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: '首页', item: `${hostname}/` },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: frontmatter.title || ctx.title,
+              item: canonical,
+            },
+          ],
+        }),
+      ])
+    }
+
+    return head
   },
   buildEnd: async (config: SiteConfig) => {
     const feed = new Feed({

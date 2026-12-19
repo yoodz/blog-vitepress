@@ -1,5 +1,6 @@
 ---
 title: 基于Gitlab CI/CD + Docker的web前后端分离项目部署
+description: 基于 GitLab CI/CD 与 Docker 的 web 前后端分离项目部署实战，讲清内网 GitLab Runner、Docker 私有库、nginx 负载均衡的一键部署流程与前置条件。
 tags:
   - 技术
   - docker

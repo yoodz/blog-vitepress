@@ -1,5 +1,6 @@
 ---
 title: 使用笔记本电池做PVE的UPS,实现断电关机
+description: 用笔记本电池充当 PVE 的 UPS 实现断电自动关机，通过 ACPI 模块获取断电状态与剩余电量，再用 PVE 命令安全关闭虚拟机与系统。
 date: "2025-04-19"
 cover: https://upyun.afunny.top/2025/03/22/67de8c4a2713c.jpeg
 categories: jdi

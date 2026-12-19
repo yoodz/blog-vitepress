@@ -1,12 +1,13 @@
 ---
 title: 上海居住证积分 | 总结所需材料和申请流程
+description: 上海居住证积分申请流程与材料清单总结，含基本材料、积分材料的准备要点及积分通知书电子版的办理说明。
 categories: lifestyle
 date: "2024-04-30"
 cover: https://upyun.afunny.top/202501102230425.png
 ---
 
 ## 积分通知书电子版
-![](https://upyun.afunny.top/202501102325150.jpeg)
+![积分通知书电子版](https://upyun.afunny.top/202501102325150.jpeg)
 
 ##  材料准备
 ### 基本材料

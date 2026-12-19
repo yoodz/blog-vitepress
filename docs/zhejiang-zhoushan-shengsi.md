@@ -28,7 +28,7 @@ cover: https://upyun.afunny.top/202501102243628.png
 
 这些竹子头部都被做了标记，不知道会用到什么地方。
 
-![](https://upyun.afunny.top/202501102322483.png)
+![登岛后的一些照片](https://upyun.afunny.top/202501102322483.png)
 
 ![海边的马关镇](https://upyun.afunny.top/202501102322759.png)
 
@@ -38,7 +38,7 @@ cover: https://upyun.afunny.top/202501102243628.png
 
 一幢面朝大海的房子。
 
-![](https://upyun.afunny.top/202501102323368.png)
+![登岛后的一些照片（2）](https://upyun.afunny.top/202501102323368.png)
 
 ![海边多种颜色的石头](https://upyun.afunny.top/202501102323391.png)
 

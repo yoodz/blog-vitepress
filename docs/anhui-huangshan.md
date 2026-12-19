@@ -1,5 +1,6 @@
 ---
 title: 黄山两日游记 | 安徽
+description: 黄山两日游详细攻略，含上海往返车次、云谷索道上山、始信峰、西海大峡谷、光明顶日出、迎客松的完整路线安排与携带物品清单。
 tags:
   - 黄山
   - 攻略
@@ -52,54 +53,54 @@ G7312次列车,3车8F号| 2019年04月19日16:25开| 黄山北-上海虹桥|
 黄山是我一直想去的爬的，也曾经跟大学舍友计划了两次，但总是因为时间凑不到一起而被搁置。这次趁着我离职的间隙，一个人踏上了黄山的行程。
 上海出发到黄山北，高铁大约需要三个小时，到达黄山北站是十二点四十左右。出黄山北站，右转直行四五百米有一个客运中心，客车是直接发往黄山的，（这里去黄山有几个可选的站点，是去往黄山的不同位置，我选择了南大门）车程约一个小时。到了之后需要买票到前门的慈光阁，或者后山的云谷寺。我是计划后山上，前山下，所以买到云谷寺的车票，索道票，和黄山的门票。
 
-![](https://upyun.afunny.top/202501102326844.png)
+![注意事项](https://upyun.afunny.top/202501102326844.png)
 
-![](https://upyun.afunny.top/202501102327726.png)
+![注意事项（2）](https://upyun.afunny.top/202501102327726.png)
 
-![](https://upyun.afunny.top/202501102327795.png)
+![注意事项（3）](https://upyun.afunny.top/202501102327795.png)
 
-![](https://upyun.afunny.top/202501102327746.png)
+![注意事项（4）](https://upyun.afunny.top/202501102327746.png)
 
-![](https://upyun.afunny.top/202501102327106.png)
+![注意事项（5）](https://upyun.afunny.top/202501102327106.png)
 
-![](https://upyun.afunny.top/202501102328886.png)
+![注意事项（6）](https://upyun.afunny.top/202501102328886.png)
 
-![](https://upyun.afunny.top/202501102328055.png)
+![注意事项（7）](https://upyun.afunny.top/202501102328055.png)
 
-![](https://upyun.afunny.top/202501102328951.png)
+![注意事项（8）](https://upyun.afunny.top/202501102328951.png)
 
-![](https://upyun.afunny.top/202501102328585.png)
+![注意事项（9）](https://upyun.afunny.top/202501102328585.png)
 
-![](https://upyun.afunny.top/202501102329206.png)
+![注意事项（10）](https://upyun.afunny.top/202501102329206.png)
 
-![](https://upyun.afunny.top/202501102329508.png)
+![注意事项（11）](https://upyun.afunny.top/202501102329508.png)
 
-![](https://upyun.afunny.top/202501102329457.png)
+![注意事项（12）](https://upyun.afunny.top/202501102329457.png)
 
-![](https://upyun.afunny.top/202501102329344.png)
+![注意事项（13）](https://upyun.afunny.top/202501102329344.png)
 
-![](https://upyun.afunny.top/202501102329204.png)
+![注意事项（14）](https://upyun.afunny.top/202501102329204.png)
 
-![](https://upyun.afunny.top/202501102329157.png)
+![注意事项（15）](https://upyun.afunny.top/202501102329157.png)
 
-![](https://upyun.afunny.top/202501102330717.png)
+![注意事项（16）](https://upyun.afunny.top/202501102330717.png)
 
-![](https://upyun.afunny.top/202501102330267.png)
+![注意事项（17）](https://upyun.afunny.top/202501102330267.png)
 
-![](https://upyun.afunny.top/202501102330100.png)
+![注意事项（18）](https://upyun.afunny.top/202501102330100.png)
 
-![](https://upyun.afunny.top/202501102330894.png)
+![注意事项（19）](https://upyun.afunny.top/202501102330894.png)
 
-![](https://upyun.afunny.top/202501102330770.png)
+![注意事项（20）](https://upyun.afunny.top/202501102330770.png)
 
-![](https://upyun.afunny.top/202501102331669.png)
+![注意事项（21）](https://upyun.afunny.top/202501102331669.png)
 
-![](https://upyun.afunny.top/202501102331583.png)
+![注意事项（22）](https://upyun.afunny.top/202501102331583.png)
 
-![](https://upyun.afunny.top/202501102331484.png)
+![注意事项（23）](https://upyun.afunny.top/202501102331484.png)
 
-![](https://upyun.afunny.top/202501102331649.png)
+![注意事项（24）](https://upyun.afunny.top/202501102331649.png)
 
-![](https://upyun.afunny.top/202501102331330.png)
+![注意事项（25）](https://upyun.afunny.top/202501102331330.png)
 
-![](https://upyun.afunny.top/202501102331571.png)
+![注意事项（26）](https://upyun.afunny.top/202501102331571.png)

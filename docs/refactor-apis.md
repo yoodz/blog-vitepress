@@ -1,5 +1,6 @@
 ---
 title: 花了2天时间使用 Cloudflare Worker 重构BlogNews API
+description: 使用 Cloudflare Worker 重构 BlogNews API，从 Netlify Serverless + MongoDB 迁移到 Hono + D1 + drizzle-orm，解决云函数冷启动导致的加载缓慢问题。
 date: "2025-04-09"
 cover: https://upyun.afunny.top/2025/03/15/67d58a0284cae.jpeg
 categories: jdi

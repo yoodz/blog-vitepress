@@ -1,11 +1,12 @@
 ---
 title: 上班听歌提高了我的工作效率 | 网易云音乐服务器挂了
+description: 分享写代码时听歌提高效率的经验，对比头戴式、入耳式耳机的办公场景适用性，并记录网易云音乐服务器故障期间的工作感受。
 date: "2024-08-25"
 cover: https://upyun.afunny.top/202409201954248.jpg
 categories: lifestyle
 ---
 
-![](https://upyun.afunny.top/202501102302508.jpeg)
+![上班听歌提高了我的工作效率 | 网易云音乐服务器挂了](https://upyun.afunny.top/202501102302508.jpeg)
 
 > 2024年08月19日，网易云音乐基础设施故障，持续4-5个小时。
 

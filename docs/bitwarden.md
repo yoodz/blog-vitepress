@@ -1,5 +1,6 @@
 ---
 title: 我的密码管理工具 | 自建 bitwarden
+description: 手把手教你在 PVE 虚拟化的 CentOS 上自建 bitwarden/vaultwarden 密码管理服务，涵盖 docker-compose 部署、nginx 配置 SSL 与阿里云 OSS 数据备份。
 categories: jdi
 date: "2024-04-30"
 cover: https://upyun.afunny.top/202501102237817.webp

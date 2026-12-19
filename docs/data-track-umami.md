@@ -1,5 +1,6 @@
 ---
 title: 使用Umami统计博客数据 | 私有部署的开源统计分析工具
+description: 使用开源分析工具 Umami 统计博客数据的私有部署教程，通过 docker-compose 一键拉起 Umami 与 PostgreSQL，替代百度统计和 Google Analytics。
 date: "2024-08-17"
 categories: jdi
 tags:
@@ -75,13 +76,13 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 ## 初始化配置
 如上，我监听的端口为3003，所以访问 IP+3003 端口，正常就可以打开下面的登录界面。
-![](https://upyun.afunny.top/202501102351779.png)
+![初始化配置](https://upyun.afunny.top/202501102351779.png)
 
 - 默认账号：**`admin`**
 - 默认密码：**`umami`**
 
 进入到网站之后，第一件事情肯定要修改默认的密码。然后需要添加自己的网站，点 设置 - 添加网站，在弹出的弹窗里填写自己的网站
-![](https://upyun.afunny.top/202501102351709.png)
+![初始化配置（2）](https://upyun.afunny.top/202501102351709.png)
 
 
 网站添加完成之后，会给这个网站分配唯一的跟踪代码，加载到要跟踪的网站上就可以追踪网站数据了。

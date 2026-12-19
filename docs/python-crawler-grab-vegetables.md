@@ -1,5 +1,6 @@
 ---
 title: 抢不到菜？8min打造实时监听工具 | python | 爬虫 | charles
+description: 用 Charles 抓包、Postman 与 Python 打造实时抢菜监听工具，讲解 SSL 证书安装、接口监听与下单推送到手机的实现流程。
 categories: code
 date: "2024-03-28"
 cover: https://upyun.afunny.top/202501102241899.png

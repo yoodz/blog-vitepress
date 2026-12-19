@@ -1,5 +1,6 @@
 ---
 title: 用图片记录我的2024
+description: 用相机记录我的2024：乍浦路桥法师桥日出、静安寺慢门夜景等上海经典机位的摄影合集，记录一年里走过的地方与光影瞬间。
 date: "2025-03-22"
 cover: https://upyun.afunny.top/2025/03/22/67de8c7c872ec.jpeg
 categories: photography

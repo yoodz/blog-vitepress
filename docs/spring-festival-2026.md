@@ -1,5 +1,6 @@
 ---
 title: 2026春节记
+description: 2026 年留沪过年的春节记：从多年自驾回老家的疲惫，到婚礼、孩子出生后选择在上海过一个安静团圆年，记录外来人口家庭的春节生活。
 date: "2026-02-23"
 categories: lifestyle
 cover: https://upyun.afunny.top/2026/02/1771831818217_07u2at.jpg

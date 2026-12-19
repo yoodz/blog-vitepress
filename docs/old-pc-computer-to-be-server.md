@@ -1,5 +1,6 @@
 ---
 title: 私有部署可道云云盘 | 闲置笔记本再利用
+description: 把闲置联想 G510 笔记本改造成私有云服务器的完整流程，涵盖重装 Linux、申请公网 IP、DDNS 动态解析、部署可道云网盘与端口转发。
 date: "2023-07-22"
 categories: jdi
 cover: https://upyun.afunny.top/202501102239295.jpeg

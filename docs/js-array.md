@@ -1,5 +1,6 @@
 ---
 title: 弱点强化- JS 常用数组方法
+description: 归纳 JavaScript 常用数组方法，重点讲解会改变原数组的 push、pop、shift、splice、sort、reverse、fill、copyWithin，并附代码示例与说明。
 tags: JavaScript Array
 categories: code
 date: "2025-03-14"
