@@ -1,13 +1,5 @@
-import tailwindcssNesting from '@tailwindcss/nesting'
-import tailwind from 'tailwindcss'
+import tailwindcss from '@tailwindcss/postcss'
 
 export default {
-  plugins: [
-    tailwindcssNesting,
-    tailwind({
-      content: ['./docs/.vitepress/theme/**/*.vue'],
-      plugins: []
-    })
-
-  ]
+  plugins: [tailwindcss()]
 }

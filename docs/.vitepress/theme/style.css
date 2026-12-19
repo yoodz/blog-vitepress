@@ -1,6 +1,18 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * Tailwind v4 的 @import "tailwindcss" 会把工具类关进 @layer utilities。
+ * 而 CSS 规范中 unlayered 样式（VitePress 的 .vp-doc 等）优先级高于任何 layer,
+ * 会导致 Tailwind 类被大面积覆盖。这里拆分导入,让 utilities 保持 unlayered,
+ * 恢复 v3 中"用户样式在 VitePress 之后加载即可覆盖"的行为。
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/utilities.css";
+
+/* 显式声明 content 扫描范围，覆盖 docs 下的 .vue/.md */
+@source "../../../**/*.{vue,md}";
+
+/* VitePress 在 html 上切换 .dark 类，dark: 变体跟随主题切换而非系统偏好 */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* 霞鹜文楷本地子集：由博客全部字符生成，404KB，替代已失效的外部 CDN */
 @font-face {
