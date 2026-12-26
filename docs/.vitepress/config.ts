@@ -6,7 +6,7 @@ import { Feed } from 'feed'
 import { defineConfig, createContentLoader, type SiteConfig, type HeadConfig } from 'vitepress'
 import { countWords, normalizeUrl } from '../../scripts/lib/postMeta.js'
 
-const hostname: string = 'https://www.afunny.top'
+const hostname: string = 'https://blog.afunny.top'
 const defaultOgImage = 'https://upyun.afunny.top/202411062304650.jpg'
 
 // 构建期同步扫描文章日期，供 sitemap 的 lastmod 使用。
@@ -240,14 +240,14 @@ export default defineConfig({
       // }
     },
     footer: {
-      message: '<a href="http://beian.miit.gov.cn/" style="text-decoration:none;" target="__blank">沪ICP备2026008718号</a>｜<a href="https://www.afunny.top/feed.xml" style="text-decoration:none;" target="__blank">RSS</a>',
+      message: '<a href="http://beian.miit.gov.cn/" style="text-decoration:none;" target="__blank">沪ICP备2026008718号</a>｜<a href="https://blog.afunny.top/feed.xml" style="text-decoration:none;" target="__blank">RSS</a>',
       // copyright: 'Copyright © 2019-present Evan You'
     }
   },
   cleanUrls: true,
   lang: "zh-CN",
   sitemap: {
-    hostname: 'https://www.afunny.top',
+    hostname: 'https://blog.afunny.top',
     transformItems: (items) =>
       items
         // 隐藏页与组件页不进入 sitemap，节省抓取预算。
@@ -439,7 +439,7 @@ export default defineConfig({
           {
             name: 'dayong',
             email: 'developer.vip@outlook.com',
-            link: 'https://www.afunny.top/about-blog'
+            link: 'https://blog.afunny.top/about-blog'
           }
         ],
         date: new Date(frontmatter?.date)
